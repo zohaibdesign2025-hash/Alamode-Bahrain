@@ -481,19 +481,19 @@ export const WATCHES_CATEGORY_CONTENT = {
       id: 'w-westend',
       brand: 'West End Watch Co.',
       title: 'Limited Edition Arabic Dial',
-      image: '/assets/aistudio/Westend-Palm-261x216_e4f4f8e1.jpg',
+      image: '/src/assets/images/watch_westend_editorial_1796163282565.jpg',
     },
     {
       id: 'w-uspa',
       brand: 'U.S. Polo Assn.',
       title: 'Heritage Multi-Color Collection',
-      image: '/assets/aistudio/USPA-261x216-261x216_90f5fe7c.jpg',
+      image: '/src/assets/images/watch_uspa_editorial_1796163283702.jpg',
     },
     {
       id: 'w-pierre',
       brand: 'Pierre Cardin',
       title: 'Paris Champagne Edition',
-      image: '/assets/aistudio/PC-CTA-261x216-261x216_9eb90423.jpg',
+      image: '/src/assets/images/watch_pierre_editorial_1796163283343.jpg',
     },
   ],
 };

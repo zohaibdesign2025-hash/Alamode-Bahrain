@@ -35,7 +35,7 @@ export function Option3ProductModal({
           <X className="h-5 w-5" />
         </button>
 
-        <div className="relative flex aspect-square items-center justify-center bg-[#F6F6F6] p-8">
+        <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-[#F6F6F6] p-8 md:rounded-l-[4px]">
           <ProductStatusBadge badge={product.badge} />
           <img
             src={product.image}
@@ -50,8 +50,10 @@ export function Option3ProductModal({
 
         <div className="flex flex-col justify-between p-7 sm:p-9">
           <div>
-            <p className="text-[12px] text-[#757575]">{product.category}</p>
-            <h3 className="mt-1 text-[18px] font-bold text-[#222222]">
+            <p className="text-[11px] uppercase tracking-[0.06em] text-[#757575]">
+              {product.category}
+            </p>
+            <h3 className="mt-1 text-[18px] font-bold uppercase tracking-[0.02em] text-[#222222]">
               {product.brand}
             </h3>
             <p className="mt-0.5 text-[15px] text-[#444444]">{product.name}</p>
@@ -163,12 +165,12 @@ export function Option3CatalogModal({
       <div className="fixed inset-0 bg-black/55" onClick={onClose} />
       <div className="relative z-10 w-full max-w-[1080px] rounded-[4px] bg-white p-6 shadow-2xl sm:p-8">
         <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4">
-          <h3 className="text-[18px] font-medium text-[#222222]">
+          <h3 className="text-[18px] font-medium uppercase tracking-[0.03em] text-[#222222]">
             {initialMode === 'wishlist'
-              ? 'Saved Pieces'
+              ? 'SAVED PIECES'
               : initialMode === 'search'
-                ? 'Search A La Mode'
-                : 'All Products'}
+                ? 'SEARCH A LA MODE'
+                : 'ALL PRODUCTS'}
           </h3>
           <button
             type="button"
@@ -197,7 +199,7 @@ export function Option3CatalogModal({
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`rounded-[4px] px-3.5 py-1.5 text-[12px] font-medium transition-colors ${
+                className={`rounded-[4px] px-3.5 py-1.5 text-[11.5px] font-medium uppercase tracking-[0.05em] transition-colors ${
                   activeCategory === cat
                     ? 'bg-[#000000] text-white'
                     : 'border border-[#D4D4D4] text-[#444444] hover:border-[#000000]'
@@ -219,7 +221,7 @@ export function Option3CatalogModal({
               const isOutOfStock = item.badge === 'OUT OF STOCK';
               return (
                 <div key={item.id} className="group text-left">
-                  <div className="relative aspect-[305/375] w-full bg-[#F6F6F6]">
+                  <div className="relative aspect-[305/375] w-full overflow-hidden rounded-[4px] border border-[#E5E5E5] bg-[#F6F6F6]">
                     <ProductStatusBadge badge={item.badge} />
 
                     <button
@@ -255,7 +257,7 @@ export function Option3CatalogModal({
                     }}
                     className="mt-2.5 block w-full text-left"
                   >
-                    <p className="text-[13px] font-bold text-[#222222]">
+                    <p className="text-[13px] font-bold uppercase tracking-[0.02em] text-[#222222]">
                       {item.brand}
                     </p>
                     <p className="line-clamp-1 text-[13px] text-[#444444]">

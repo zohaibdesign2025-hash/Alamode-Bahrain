@@ -208,44 +208,36 @@ const ARCHED_CARDS = [
     kicker: 'NEW COLLECTION',
     title: WATCHES_CATEGORY_CONTENT.subImages[0].brand,
     image: WATCHES_CATEGORY_CONTENT.subImages[0].image,
-    shapeClass: 'rounded-t-full',
   },
   {
     id: 'arch-2',
     kicker: 'SWISS HERITAGE',
     title: WATCHES_CATEGORY_CONTENT.subImages[1].brand,
     image: WATCHES_CATEGORY_CONTENT.subImages[1].image,
-    shapeClass: 'rounded-none',
   },
   {
     id: 'arch-3',
     kicker: 'PARIS EDITION',
     title: WATCHES_CATEGORY_CONTENT.subImages[2].brand,
     image: WATCHES_CATEGORY_CONTENT.subImages[2].image,
-    shapeClass: 'rounded-t-[48px]',
   },
   {
     id: 'arch-4',
     kicker: 'TIMEPIECES',
     title: 'AIGNER',
-    image: '/assets/aistudio/AGW-299001-S-305x392_8fd3110b.jpg',
-    shapeClass: 'rounded-none',
-    isCutout: true,
+    image: '/src/assets/images/watch_aigner_editorial_1796163283977.jpg',
   },
   {
     id: 'arch-5',
     kicker: 'LADIES COLLECTION',
     title: 'ROBERTO CAVALLI',
-    image: '/assets/aistudio/RC5L179M0035-305x392_196bf4cd.jpg',
-    shapeClass: 'rounded-t-full',
-    isCutout: true,
+    image: '/src/assets/images/watch_cavalli_editorial_1796163529223.jpg',
   },
   {
     id: 'arch-6',
     kicker: 'SIGNATURE',
     title: 'FERRÉ MILANO',
-    image: '/assets/aistudio/WATCHES-946x512_a7449aee.jpg',
-    shapeClass: 'rounded-none',
+    image: '/src/assets/images/watch_ferre_editorial_1796163530629.jpg',
   },
 ];
 
@@ -323,14 +315,9 @@ export function Option4ArchedShowcaseCarousel({
                 <AnimatedImage
                   src={card.image}
                   alt={card.title}
-                  isCutout={card.isCutout}
                   delay={idx * 0.05}
-                  containerClassName={`aspect-[3/4.1] w-full border border-[#EAEAEA] bg-[#F7F7F7] ${card.shapeClass}`}
-                  className={
-                    card.isCutout
-                      ? 'object-contain p-4 mix-blend-multiply'
-                      : 'object-cover'
-                  }
+                  containerClassName="aspect-[3/4.1] w-full rounded-none border border-[#EAEAEA] bg-[#F7F7F7]"
+                  className="object-cover"
                 />
                 <p className="mt-3 text-[9.5px] font-medium uppercase tracking-[0.12em] text-[#777777]">
                   {card.kicker}

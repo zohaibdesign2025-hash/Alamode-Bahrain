@@ -19,7 +19,7 @@ export default function Option3Hero({ onShopNow }: Option3HeroProps) {
           className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10"
         >
           <div className="lg:col-span-5 lg:pr-4">
-            <h1 className="font-ff-serif text-[28px] font-normal leading-[1.15] tracking-[-0.015em] text-[#222222] sm:text-[42px]">
+            <h1 className="font-ff-serif text-[28px] font-normal uppercase leading-[1.15] tracking-[0.01em] text-[#222222] sm:text-[40px]">
               {STORES_INTRO.heading}
             </h1>
             <p className="mt-3 text-[14px] leading-[1.6] text-[#222222] sm:mt-4 sm:text-[15px]">
@@ -30,13 +30,13 @@ export default function Option3Hero({ onShopNow }: Option3HeroProps) {
               <button
                 type="button"
                 onClick={onShopNow}
-                className="inline-flex h-10 items-center justify-center rounded-[4px] bg-[#000000] px-6 text-[13px] font-medium text-white transition-colors hover:bg-[#222222]"
+                className="inline-flex h-10 items-center justify-center rounded-[4px] bg-[#000000] px-6 text-[12px] font-medium uppercase tracking-[0.06em] text-white transition-colors hover:bg-[#222222]"
               >
                 SHOP NOW
               </button>
               <a
                 href="#o3-our-brands"
-                className="inline-flex h-10 items-center justify-center rounded-[4px] border border-transparent px-3 text-[13px] font-medium text-[#222222] underline underline-offset-4 hover:opacity-75"
+                className="inline-flex h-10 items-center justify-center rounded-[4px] border border-transparent px-3 text-[12px] font-medium uppercase tracking-[0.06em] text-[#222222] underline underline-offset-4 hover:opacity-75"
               >
                 {STORES_INTRO.ctaLabel}
               </a>
@@ -44,7 +44,7 @@ export default function Option3Hero({ onShopNow }: Option3HeroProps) {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F6F6F6] sm:aspect-[16/9]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] border border-[#E5E5E5] bg-[#F6F6F6] sm:aspect-[16/9]">
               {currentSlide.mediaType === 'video' ? (
                 <video
                   key={currentSlide.id}
@@ -68,16 +68,16 @@ export default function Option3Hero({ onShopNow }: Option3HeroProps) {
               )}
 
               {/* Subtle Slide Dots to Cycle Video & Editorial Slides */}
-              <div className="absolute bottom-3.5 right-3.5 z-10 flex items-center gap-1.5 bg-white/90 px-2.5 py-1.5 backdrop-blur-xs">
+              <div className="absolute bottom-3.5 right-3.5 z-10 flex items-center gap-1.5 rounded-[4px] border border-[#E5E5E5] bg-white/95 px-2.5 py-1.5 backdrop-blur-xs">
                 {OPTION1_HERO_SLIDES.map((slide, idx) => (
                   <button
                     key={slide.id}
                     type="button"
                     onClick={() => setActiveSlideIndex(idx)}
                     aria-label={`View hero slide ${idx + 1}`}
-                    className={`h-2 transition-all ${
+                    className={`h-2 rounded-full transition-all ${
                       idx === activeSlideIndex
-                        ? 'w-5 bg-[#222222]'
+                        ? 'w-5 bg-[#000000]'
                         : 'w-2 bg-[#222222]/30 hover:bg-[#222222]/60'
                     }`}
                   />

@@ -23,8 +23,8 @@ export default function Option3Footer() {
 
           {/* Column 2: Categories */}
           <FooterAccordion
-            title="Categories"
-            headingClassName="text-[13px] font-semibold text-[#222222]"
+            title="CATEGORIES"
+            headingClassName="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#222222]"
             borderClassName="border-[#DFDFDF]"
             iconClassName="text-[#000000]"
           >
@@ -41,8 +41,8 @@ export default function Option3Footer() {
 
           {/* Column 3: Sitemap */}
           <FooterAccordion
-            title="Sitemap"
-            headingClassName="text-[13px] font-semibold text-[#222222]"
+            title="SITEMAP"
+            headingClassName="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#222222]"
             borderClassName="border-[#DFDFDF]"
             iconClassName="text-[#000000]"
           >
@@ -59,9 +59,9 @@ export default function Option3Footer() {
 
           {/* Column 4: Contact Us, App Download & Socials */}
           <FooterAccordion
-            title="Contact Us"
+            title="CONTACT US"
             defaultOpen
-            headingClassName="text-[13px] font-semibold text-[#222222]"
+            headingClassName="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#222222]"
             borderClassName="border-[#DFDFDF]"
             iconClassName="text-[#000000]"
           >

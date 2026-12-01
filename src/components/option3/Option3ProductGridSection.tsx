@@ -31,13 +31,13 @@ export default function Option3ProductGridSection({
       <div className="mx-auto max-w-[1360px] px-4 sm:px-8">
         {/* Farfetch Header Row: Left Title + Top-Right Bordered Action Button */}
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-[18px] font-normal tracking-[-0.01em] text-[#222222] sm:text-[22px]">
+          <h2 className="text-[18px] font-medium uppercase tracking-[0.03em] text-[#222222] sm:text-[22px]">
             {heading}
           </h2>
           <button
             type="button"
             onClick={onViewAll}
-            className="inline-flex h-8 shrink-0 items-center justify-center rounded-[4px] bg-[#000000] px-3.5 text-[12px] font-medium text-white transition-colors hover:bg-[#222222] sm:h-9 sm:px-4 sm:text-[13px]"
+            className="inline-flex h-8 shrink-0 items-center justify-center rounded-[4px] bg-[#000000] px-3.5 text-[11.5px] font-medium uppercase tracking-[0.05em] text-white transition-colors hover:bg-[#222222] sm:h-9 sm:px-4 sm:text-[12px]"
           >
             {ctaLabel}
           </button>
@@ -53,7 +53,7 @@ export default function Option3ProductGridSection({
                 key={product.id}
                 className="group flex w-[58%] shrink-0 snap-start flex-col text-left sm:w-[38%] lg:w-auto"
               >
-                <div className="relative aspect-[305/375] w-full bg-[#F6F6F6]">
+                <div className="relative aspect-[305/375] w-full overflow-hidden rounded-[4px] border border-[#E5E5E5] bg-[#F6F6F6]">
                   <ProductStatusBadge badge={product.badge} />
 
                   <button
@@ -99,7 +99,7 @@ export default function Option3ProductGridSection({
                   className="mt-3 text-left"
                 >
                   <p
-                    className={`text-[12px] ${
+                    className={`text-[11px] uppercase tracking-[0.05em] ${
                       product.badge === 'SALE'
                         ? 'font-semibold text-[#000000]'
                         : product.badge === 'OUT OF STOCK'
@@ -109,7 +109,7 @@ export default function Option3ProductGridSection({
                   >
                     {product.badge ? product.badge : product.category}
                   </p>
-                  <p className="mt-0.5 text-[14px] font-bold text-[#222222]">
+                  <p className="mt-0.5 text-[13.5px] font-bold uppercase tracking-[0.02em] text-[#222222]">
                     {product.brand}
                   </p>
                   <p className="line-clamp-1 text-[14px] text-[#222222]">

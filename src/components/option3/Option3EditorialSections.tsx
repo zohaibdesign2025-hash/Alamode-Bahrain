@@ -29,7 +29,7 @@ export function Option3DualFeatureBanners({
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
           <div
             onClick={onViewAll}
-            className="group relative aspect-[16/11] w-full cursor-pointer overflow-hidden bg-[#1D1D1B] sm:aspect-[4/4.6]"
+            className="group relative aspect-[16/11] w-full cursor-pointer overflow-hidden rounded-[4px] border border-[#E5E5E5] bg-[#1D1D1B] sm:aspect-[4/4.6]"
           >
             <AnimatedImage
               src={WATCHES_CATEGORY_CONTENT.mainImage}
@@ -40,13 +40,13 @@ export function Option3DualFeatureBanners({
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/15" />
             <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white">
-              <p className="text-[11px] uppercase tracking-[0.08em] text-white/90 sm:text-[12px]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-white/90 sm:text-[12px]">
                 {WATCHES_CATEGORY_CONTENT.eyebrow}
               </p>
-              <h3 className="mt-1 text-[24px] font-medium tracking-[0.03em] sm:text-[34px]">
+              <h3 className="mt-1 text-[24px] font-medium uppercase tracking-[0.04em] sm:text-[34px]">
                 {WATCHES_CATEGORY_CONTENT.title}
               </h3>
-              <span className="mt-2 text-[13px] font-medium underline underline-offset-4 sm:text-[14px]">
+              <span className="mt-2 text-[12.5px] font-medium uppercase tracking-[0.06em] underline underline-offset-4 sm:text-[13px]">
                 {WATCHES_CATEGORY_CONTENT.ctaLabel}
               </span>
             </div>
@@ -54,7 +54,7 @@ export function Option3DualFeatureBanners({
 
           <div
             onClick={onViewAll}
-            className="group relative aspect-[16/11] w-full cursor-pointer overflow-hidden bg-[#1D1D1B] sm:aspect-[4/4.6]"
+            className="group relative aspect-[16/11] w-full cursor-pointer overflow-hidden rounded-[4px] border border-[#E5E5E5] bg-[#1D1D1B] sm:aspect-[4/4.6]"
           >
             <AnimatedImage
               src="/assets/aistudio/Alamodeslide1600x570_A_-1600x570_8bd01be5.jpg"
@@ -65,13 +65,13 @@ export function Option3DualFeatureBanners({
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/15" />
             <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white">
-              <p className="text-[11px] uppercase tracking-[0.08em] text-white/90 sm:text-[12px]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-white/90 sm:text-[12px]">
                 {ACCESSORIES_CATEGORY_CONTENT.eyebrow}
               </p>
-              <h3 className="mt-1 text-[24px] font-medium tracking-[0.03em] sm:text-[34px]">
+              <h3 className="mt-1 text-[24px] font-medium uppercase tracking-[0.04em] sm:text-[34px]">
                 {ACCESSORIES_CATEGORY_CONTENT.title}
               </h3>
-              <span className="mt-2 text-[14px] font-medium underline underline-offset-4">
+              <span className="mt-2 text-[12.5px] font-medium uppercase tracking-[0.06em] underline underline-offset-4 sm:text-[13px]">
                 {ACCESSORIES_CATEGORY_CONTENT.ctaLabel}
               </span>
             </div>
@@ -90,13 +90,11 @@ export function Option3TrendingStrip({
       id: item.id,
       caption: item.brand,
       image: item.image,
-      isCutout: false,
     })),
     {
-      id: 'accessories-curated',
-      caption: ACCESSORIES_CATEGORY_CONTENT.title,
-      image: ACCESSORIES_CATEGORY_CONTENT.mainImage,
-      isCutout: true,
+      id: 'w-aigner-signature',
+      caption: 'Aigner Heritage',
+      image: '/src/assets/images/watch_aigner_editorial_1796163283977.jpg',
     },
   ];
 
@@ -104,7 +102,7 @@ export function Option3TrendingStrip({
     <section className="w-full bg-white py-8 sm:py-10">
       <div className="mx-auto max-w-[1360px] px-4 sm:px-8">
         <div className="mx-auto max-w-[660px] text-center">
-          <h2 className="text-[20px] font-normal tracking-[-0.01em] text-[#222222] sm:text-[22px]">
+          <h2 className="text-[20px] font-medium uppercase tracking-[0.03em] text-[#222222] sm:text-[22px]">
             {WATCHES_CATEGORY_CONTENT.eyebrow} {WATCHES_CATEGORY_CONTENT.title}
           </h2>
           <p className="mt-2 text-[13.5px] leading-[1.55] text-[#555555]">
@@ -124,16 +122,11 @@ export function Option3TrendingStrip({
               <AnimatedImage
                 src={card.image}
                 alt={card.caption}
-                isCutout={card.isCutout}
                 delay={idx * 0.06}
-                containerClassName="aspect-[3/3.6] w-full bg-[#F6F6F6]"
-                className={
-                  card.isCutout
-                    ? 'object-contain p-5 mix-blend-multiply'
-                    : 'object-cover'
-                }
+                containerClassName="aspect-[3/3.6] w-full rounded-[4px] border border-[#E5E5E5] bg-[#F6F6F6]"
+                className="object-cover"
               />
-              <p className="mt-2.5 text-[11.5px] font-medium uppercase tracking-[0.04em] text-[#222222]">
+              <p className="mt-2.5 text-[11.5px] font-semibold uppercase tracking-[0.05em] text-[#222222]">
                 {card.caption}
               </p>
             </button>
@@ -154,7 +147,7 @@ export function Option3TraditionalShowcase({
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
           <div
             onClick={onViewAll}
-            className="group relative aspect-[16/11] w-full cursor-pointer overflow-hidden bg-[#1D1D1B] sm:aspect-[4/4.6]"
+            className="group relative aspect-[16/11] w-full cursor-pointer overflow-hidden rounded-[4px] border border-[#E5E5E5] bg-[#1D1D1B] sm:aspect-[4/4.6]"
           >
             <AnimatedImage
               src={TRADITIONAL_CATEGORY_CONTENT.mainImage}
@@ -165,13 +158,13 @@ export function Option3TraditionalShowcase({
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/15" />
             <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white">
-              <p className="text-[11px] uppercase tracking-[0.08em] text-white/90 sm:text-[12px]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-white/90 sm:text-[12px]">
                 {TRADITIONAL_CATEGORY_CONTENT.eyebrow}
               </p>
-              <h3 className="mt-1 text-[24px] font-medium tracking-[0.03em] sm:text-[34px]">
+              <h3 className="mt-1 text-[24px] font-medium uppercase tracking-[0.04em] sm:text-[34px]">
                 {TRADITIONAL_CATEGORY_CONTENT.title}
               </h3>
-              <span className="mt-2 text-[13px] font-medium underline underline-offset-4 sm:text-[14px]">
+              <span className="mt-2 text-[12.5px] font-medium uppercase tracking-[0.06em] underline underline-offset-4 sm:text-[13px]">
                 {TRADITIONAL_CATEGORY_CONTENT.ctaLabel}
               </span>
             </div>
@@ -179,7 +172,7 @@ export function Option3TraditionalShowcase({
 
           <div
             onClick={onViewAll}
-            className="group relative aspect-[16/11] w-full cursor-pointer overflow-hidden bg-[#1D1D1B] sm:aspect-[4/4.6]"
+            className="group relative aspect-[16/11] w-full cursor-pointer overflow-hidden rounded-[4px] border border-[#E5E5E5] bg-[#1D1D1B] sm:aspect-[4/4.6]"
           >
             <AnimatedImage
               src={TRADITIONAL_CATEGORY_CONTENT.subImages[0].image}
@@ -193,7 +186,7 @@ export function Option3TraditionalShowcase({
               <p className="mx-auto max-w-[380px] text-[13px] leading-[1.55] text-white/95 sm:text-[14px]">
                 {TRADITIONAL_CATEGORY_CONTENT.description}
               </p>
-              <span className="mt-3 text-[13px] font-medium underline underline-offset-4 sm:text-[14px]">
+              <span className="mt-3 text-[12.5px] font-medium uppercase tracking-[0.06em] underline underline-offset-4 sm:text-[13px]">
                 {TRADITIONAL_CATEGORY_CONTENT.ctaLabel}
               </span>
             </div>
@@ -206,7 +199,7 @@ export function Option3TraditionalShowcase({
             <div
               key={sub.id}
               onClick={onViewAll}
-              className="group relative aspect-[4/3.6] w-[70%] shrink-0 cursor-pointer snap-start overflow-hidden bg-[#F6F6F6] sm:w-auto"
+              className="group relative aspect-[4/3.6] w-[70%] shrink-0 cursor-pointer snap-start overflow-hidden rounded-[4px] border border-[#E5E5E5] bg-[#F6F6F6] sm:w-auto"
             >
               <AnimatedImage
                 src={sub.image}
@@ -216,7 +209,7 @@ export function Option3TraditionalShowcase({
                 className="object-cover"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-              <p className="absolute bottom-4 left-4 text-[18px] font-medium text-white">
+              <p className="absolute bottom-4 left-4 right-4 text-[14px] font-medium uppercase tracking-[0.04em] text-white sm:text-[15px]">
                 {sub.title}
               </p>
             </div>
@@ -236,13 +229,13 @@ export function Option3BrandsAndTrust({
       <section id="o3-our-brands" className="w-full bg-white py-8 sm:py-10">
         <div className="mx-auto max-w-[1360px] px-4 sm:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <h2 className="text-[20px] font-normal tracking-[-0.01em] text-[#222222] sm:text-[22px]">
+            <h2 className="text-[18px] font-medium uppercase tracking-[0.03em] text-[#222222] sm:text-[22px]">
               OUR BRANDS
             </h2>
             <button
               type="button"
               onClick={onViewAll}
-              className="inline-flex h-9 items-center justify-center rounded-[4px] bg-[#000000] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#222222]"
+              className="inline-flex h-9 items-center justify-center rounded-[4px] bg-[#000000] px-4 text-[12px] font-medium uppercase tracking-[0.05em] text-white transition-colors hover:bg-[#222222]"
             >
               EXPLORE OUR BRANDS
             </button>

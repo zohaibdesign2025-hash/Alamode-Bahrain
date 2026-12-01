@@ -114,8 +114,7 @@ export function Option4EditorialCollections({
       eyebrow: ACCESSORIES_CATEGORY_CONTENT.eyebrow,
       headline: ACCESSORIES_CATEGORY_CONTENT.description,
       ctaLabel: ACCESSORIES_CATEGORY_CONTENT.ctaLabel,
-      image: ACCESSORIES_CATEGORY_CONTENT.mainImage,
-      isCutout: true,
+      image: '/src/assets/images/accessories_editorial_1796163531347.jpg',
     },
   ];
 
