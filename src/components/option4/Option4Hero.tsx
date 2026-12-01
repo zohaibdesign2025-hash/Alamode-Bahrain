@@ -1,0 +1,126 @@
+import { useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import AnimatedImage from '../AnimatedImage';
+import { OPTION1_HERO_SLIDES, STORES_INTRO } from '../../data/homepageData';
+
+interface Option4HeroProps {
+  onShopNow: () => void;
+}
+
+export default function Option4Hero({ onShopNow }: Option4HeroProps) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const currentSlide = OPTION1_HERO_SLIDES[activeIndex];
+
+  const prevSlide = () => {
+    setActiveIndex((prev) =>
+      prev === 0 ? OPTION1_HERO_SLIDES.length - 1 : prev - 1
+    );
+  };
+
+  const nextSlide = () => {
+    setActiveIndex((prev) =>
+      prev === OPTION1_HERO_SLIDES.length - 1 ? 0 : prev + 1
+    );
+  };
+
+  return (
+    <section id="o4-top" className="w-full bg-white">
+      {/* Full-Width Monochrome Editorial Hero Banner matching the A La Mode Logo */}
+      <div
+        id="o4-stores-intro"
+        className="relative h-[440px] w-full overflow-hidden bg-[#111111] sm:h-[500px] lg:h-[540px]"
+      >
+        {currentSlide.mediaType === 'video' ? (
+          <video
+            key={currentSlide.id}
+            src={currentSlide.mediaSrc}
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="h-full w-full object-cover opacity-50 grayscale"
+          />
+        ) : (
+          <AnimatedImage
+            key={currentSlide.id}
+            src={currentSlide.mediaSrc}
+            alt="A La Mode Stores Showcase"
+            ambientDrift
+            alwaysVisible
+            containerClassName="h-full w-full"
+            className="object-cover opacity-55 grayscale"
+          />
+        )}
+
+        {/* Deep Black Monochrome Scrim matching Logo Contrast */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/75 via-black/62 to-black/82"
+        />
+
+        {/* Thin Left / Right Navigation Arrows */}
+        <button
+          type="button"
+          onClick={prevSlide}
+          aria-label="Previous hero slide"
+          className="absolute left-4 top-1/2 z-10 -translate-y-1/2 p-2 text-white/75 transition-colors hover:text-white sm:left-8"
+        >
+          <ChevronLeft className="h-6 w-6" strokeWidth={1.2} />
+        </button>
+
+        <button
+          type="button"
+          onClick={nextSlide}
+          aria-label="Next hero slide"
+          className="absolute right-4 top-1/2 z-10 -translate-y-1/2 p-2 text-white/75 transition-colors hover:text-white sm:right-8"
+        >
+          <ChevronRight className="h-6 w-6" strokeWidth={1.2} />
+        </button>
+
+        {/* Centered Editorial Lockup */}
+        <div className="absolute inset-0 z-10 mx-auto flex max-w-[720px] flex-col items-center justify-center px-10 text-center text-white">
+          <p className="text-[10.5px] font-medium uppercase tracking-[0.18em] text-white/80">
+            BAHRAIN &amp; GCC
+          </p>
+          <h1 className="font-mo-serif mt-3 text-[36px] font-normal leading-[1.08] tracking-[0.03em] sm:text-[52px] lg:text-[58px]">
+            <span className="text-white">A LA MODE</span>{' '}
+            <span className="text-white/85">STORES</span>
+          </h1>
+          <p className="mt-4 max-w-[540px] text-[12.5px] leading-[1.6] text-white/88 sm:text-[13.5px]">
+            {STORES_INTRO.body}
+          </p>
+          <div className="mt-6 flex items-center gap-6">
+            <button
+              type="button"
+              onClick={onShopNow}
+              className="text-[11px] font-medium uppercase tracking-[0.16em] text-white underline underline-offset-4 transition-opacity hover:opacity-80"
+            >
+              SHOP NOW
+            </button>
+            <a
+              href="#o4-our-brands"
+              className="text-[11px] font-medium uppercase tracking-[0.16em] text-white/85 underline underline-offset-4 transition-opacity hover:text-white"
+            >
+              {STORES_INTRO.ctaLabel}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Centered Pagination Dots Directly Below Hero Banner */}
+      <div className="flex items-center justify-center gap-2 py-4">
+        {OPTION1_HERO_SLIDES.map((slide, idx) => (
+          <button
+            key={slide.id}
+            type="button"
+            onClick={() => setActiveIndex(idx)}
+            aria-label={`Hero slide ${idx + 1}`}
+            className={`h-1.5 w-1.5 rounded-full transition-colors ${
+              idx === activeIndex ? 'bg-[#1C1C1C]' : 'bg-[#CCCCCC]'
+            }`}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}

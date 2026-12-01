@@ -1,0 +1,336 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Headphones, Lock, ThumbsUp, Truck } from 'lucide-react';
+import AnimatedImage from '../AnimatedImage';
+import BrandMarqueeSlider from '../BrandMarqueeSlider';
+import {
+  ACCESSORIES_CATEGORY_CONTENT,
+  ACCESSORIES_ITEMS,
+  STORES_INTRO,
+  TRADITIONAL_CATEGORY_CONTENT,
+  WATCHES_CATEGORY_CONTENT,
+  type ProductItem,
+} from '../../data/homepageData';
+
+const badgeIcons = {
+  shipping: Truck,
+  checkout: Lock,
+  service: Headphones,
+  guarantee: ThumbsUp,
+};
+
+export function Option2StoresNavyBand() {
+  return (
+    <section id="o2-stores-intro" className="my-4 w-full bg-[#122236]">
+      <div className="relative mx-auto max-w-[1320px] px-4 py-14 text-center sm:px-8">
+        <div className="mx-auto max-w-[740px]">
+          <h2 className="text-[24px] font-semibold uppercase tracking-[0.04em] text-white sm:text-[28px]">
+            {STORES_INTRO.heading}
+          </h2>
+          <p className="font-editorial mt-4 text-[16.5px] leading-[1.6] text-white/90">
+            {STORES_INTRO.body}
+          </p>
+          <a
+            href="#o2-our-brands"
+            className="mt-6 inline-flex h-[40px] min-w-[230px] items-center justify-center rounded-[3px] border border-white/25 bg-[#000000] px-8 text-[11px] font-semibold uppercase tracking-[0.11em] text-white transition-colors hover:bg-[#222222]"
+          >
+            {STORES_INTRO.ctaLabel}
+          </a>
+        </div>
+
+        <div className="mx-auto mt-10 grid max-w-[840px] grid-cols-2 gap-6 border-t border-white/15 pt-8 sm:grid-cols-4">
+          {STORES_INTRO.badges.map((badge) => {
+            const Icon = badgeIcons[badge.id as keyof typeof badgeIcons];
+            return (
+              <div
+                key={badge.id}
+                className="flex flex-col items-center gap-2 text-center text-white"
+              >
+                <Icon className="h-5 w-5 text-white/90" strokeWidth={1.6} />
+                <span className="whitespace-pre-line text-[10.5px] font-medium uppercase tracking-[0.08em] text-white/90">
+                  {badge.title}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+interface Option2CategoryProps {
+  onSelectProduct: (product: ProductItem) => void;
+  onViewAll: () => void;
+}
+
+function Option2AccessoriesTwoRowSlider({
+  items,
+  onSelectProduct,
+}: {
+  items: ProductItem[];
+  onSelectProduct: (product: ProductItem) => void;
+}) {
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(true);
+
+  const updateScrollState = useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    setCanScrollPrev(el.scrollLeft > 4);
+    setCanScrollNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    updateScrollState();
+    window.addEventListener('resize', updateScrollState);
+    return () => window.removeEventListener('resize', updateScrollState);
+  }, [updateScrollState]);
+
+  const scrollByDirection = (dir: -1 | 1) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const step = Math.max(el.clientWidth * 0.76, 260);
+    if (dir === 1 && el.scrollLeft + el.clientWidth >= el.scrollWidth - 8) {
+      el.scrollTo({ left: 0, behavior: 'smooth' });
+    } else if (dir === -1 && el.scrollLeft <= 8) {
+      el.scrollTo({ left: el.scrollWidth, behavior: 'smooth' });
+    } else {
+      el.scrollBy({ left: dir * step, behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <div className="relative mt-9">
+      <div className="mb-4 flex items-center justify-end gap-2">
+        <button
+          type="button"
+          onClick={() => scrollByDirection(-1)}
+          aria-label="Previous accessories"
+          className={`flex h-9 w-9 items-center justify-center rounded-[2px] border border-[#000000] transition-colors ${
+            canScrollPrev
+              ? 'bg-[#000000] text-white hover:bg-[#222222]'
+              : 'bg-white text-[#000000] hover:bg-[#F5F5F5]'
+          }`}
+        >
+          <ChevronLeft className="h-4 w-4" strokeWidth={2} />
+        </button>
+        <button
+          type="button"
+          onClick={() => scrollByDirection(1)}
+          aria-label="Next accessories"
+          className={`flex h-9 w-9 items-center justify-center rounded-[2px] border border-[#000000] transition-colors ${
+            canScrollNext
+              ? 'bg-[#000000] text-white hover:bg-[#222222]'
+              : 'bg-white text-[#000000] hover:bg-[#F5F5F5]'
+          }`}
+        >
+          <ChevronRight className="h-4 w-4" strokeWidth={2} />
+        </button>
+      </div>
+
+      <div
+        ref={trackRef}
+        onScroll={updateScrollState}
+        className="no-scrollbar grid grid-flow-col grid-rows-2 auto-cols-[calc(50%-8px)] gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 sm:auto-cols-[calc(33.333%-13.33px)] sm:gap-5 lg:auto-cols-[calc(25%-15px)]"
+      >
+        {items.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => onSelectProduct(item)}
+            className="group snap-start text-center"
+          >
+            <AnimatedImage
+              src={item.image}
+              alt={item.name}
+              isCutout
+              alwaysVisible
+              containerClassName="aspect-[305/392] w-full border border-[#F0F0F0] bg-white"
+              className="object-contain p-2.5"
+            />
+            <p className="mt-2.5 text-[10px] font-semibold uppercase tracking-[0.07em] text-[#1C1C1C]">
+              {item.brand}
+            </p>
+            <p className="font-editorial line-clamp-1 text-[13px] text-[#4A4A4A]">
+              {item.name}
+            </p>
+            <p className="mt-0.5 text-[11px] font-semibold text-[#1C1C1C] tabular-nums">
+              {item.priceBHD}
+            </p>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function Option2CategorySections({
+  onSelectProduct,
+  onViewAll,
+}: Option2CategoryProps) {
+  return (
+    <>
+      {/* WATCHES in Watch Pages Asymmetric 7/5 Split + 3-Col Subgallery */}
+      <section id="o2-watches-section" className="w-full bg-white">
+        <div className="mx-auto max-w-[1320px] px-4 py-10 sm:px-8">
+          <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
+            <div className="md:col-span-5">
+              <p className="text-[10.5px] font-medium uppercase tracking-[0.08em] text-[#666666]">
+                {WATCHES_CATEGORY_CONTENT.eyebrow}
+              </p>
+              <h2 className="mt-1.5 text-[24px] font-semibold uppercase tracking-[0.03em] text-[#1C1C1C]">
+                {WATCHES_CATEGORY_CONTENT.title}
+              </h2>
+              <p className="font-editorial mt-3 text-[15.5px] leading-[1.55] text-[#333333]">
+                {WATCHES_CATEGORY_CONTENT.description}
+              </p>
+              <button
+                type="button"
+                onClick={onViewAll}
+                className="mt-5 inline-flex h-[38px] items-center justify-center rounded-[3px] bg-[#000000] px-7 text-[10.5px] font-semibold uppercase tracking-[0.11em] text-white hover:bg-[#222222]"
+              >
+                {WATCHES_CATEGORY_CONTENT.ctaLabel} &rsaquo;
+              </button>
+            </div>
+
+            <div className="md:col-span-7">
+              <AnimatedImage
+                src={WATCHES_CATEGORY_CONTENT.mainImage}
+                alt="Watches Showcase"
+                ambientDrift
+                containerClassName="aspect-[946/512] w-full bg-[#F5F5F5]"
+                className="object-cover"
+              />
+            </div>
+          </div>
+
+          <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {WATCHES_CATEGORY_CONTENT.subImages.map((sub, idx) => (
+              <div
+                key={sub.id}
+                onClick={onViewAll}
+                className="group cursor-pointer"
+              >
+                <AnimatedImage
+                  src={sub.image}
+                  alt={sub.title}
+                  delay={idx * 0.08}
+                  containerClassName="aspect-[261/216] w-full bg-[#F5F5F5]"
+                  className="object-cover"
+                />
+                <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#1C1C1C]">
+                  {sub.brand}
+                </p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-12 border-b border-[#E6E6E6]" />
+        </div>
+      </section>
+
+      {/* ACCESSORIES in Watch Pages Asymmetric Split + All 14 Newly Uploaded Aigner Items */}
+      <section id="o2-accessories-section" className="w-full bg-white">
+        <div className="mx-auto max-w-[1320px] px-4 py-10 sm:px-8">
+          <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
+            <div className="md:col-span-7">
+              <AnimatedImage
+                src={ACCESSORIES_CATEGORY_CONTENT.mainImage}
+                alt="Accessories Collection"
+                isCutout
+                containerClassName="aspect-[16/10] w-full border border-[#EFEFEF] bg-white p-8"
+                className="object-contain"
+              />
+            </div>
+
+            <div className="md:col-span-5 md:pl-4">
+              <p className="text-[10.5px] font-medium uppercase tracking-[0.08em] text-[#666666]">
+                {ACCESSORIES_CATEGORY_CONTENT.eyebrow}
+              </p>
+              <h2 className="mt-1.5 text-[24px] font-semibold uppercase tracking-[0.03em] text-[#1C1C1C]">
+                {ACCESSORIES_CATEGORY_CONTENT.title}
+              </h2>
+              <p className="font-editorial mt-3 text-[15.5px] leading-[1.55] text-[#333333]">
+                {ACCESSORIES_CATEGORY_CONTENT.description}
+              </p>
+              <button
+                type="button"
+                onClick={onViewAll}
+                className="mt-5 inline-flex h-[38px] items-center justify-center rounded-[3px] bg-[#000000] px-7 text-[10.5px] font-semibold uppercase tracking-[0.11em] text-white hover:bg-[#222222]"
+              >
+                {ACCESSORIES_CATEGORY_CONTENT.ctaLabel} &rsaquo;
+              </button>
+            </div>
+          </div>
+
+          <Option2AccessoriesTwoRowSlider
+            items={ACCESSORIES_ITEMS.slice(1)}
+            onSelectProduct={onSelectProduct}
+          />
+          <div className="mt-12 border-b border-[#E6E6E6]" />
+        </div>
+      </section>
+
+      {/* TRADITIONAL WEAR in Watch Pages Full-Width Editorial Split */}
+      <section id="o2-traditional-wear-section" className="w-full bg-white">
+        <div className="mx-auto max-w-[1320px] px-4 py-10 sm:px-8">
+          <AnimatedImage
+            src={TRADITIONAL_CATEGORY_CONTENT.mainImage}
+            alt="Traditional Wear Showcase"
+            ambientDrift
+            containerClassName="aspect-[16/9] w-full bg-[#F5F5F5] md:aspect-[21/9]"
+            className="object-cover"
+          />
+
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-12">
+            <div className="md:col-span-5">
+              <p className="text-[10.5px] font-medium uppercase tracking-[0.08em] text-[#666666]">
+                {TRADITIONAL_CATEGORY_CONTENT.eyebrow}
+              </p>
+              <h2 className="mt-1 text-[24px] font-semibold uppercase tracking-[0.03em] text-[#1C1C1C]">
+                {TRADITIONAL_CATEGORY_CONTENT.title}
+              </h2>
+            </div>
+            <div className="md:col-span-7">
+              <p className="font-editorial text-[15.5px] leading-[1.55] text-[#333333]">
+                {TRADITIONAL_CATEGORY_CONTENT.description}
+              </p>
+              <button
+                type="button"
+                onClick={onViewAll}
+                className="mt-4 inline-flex h-[38px] items-center justify-center rounded-[3px] bg-[#000000] px-7 text-[10.5px] font-semibold uppercase tracking-[0.11em] text-white hover:bg-[#222222]"
+              >
+                {TRADITIONAL_CATEGORY_CONTENT.ctaLabel} &rsaquo;
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-8 grid grid-cols-2 gap-5 md:grid-cols-4">
+            {TRADITIONAL_CATEGORY_CONTENT.subImages.map((sub, idx) => (
+              <AnimatedImage
+                key={sub.id}
+                src={sub.image}
+                alt={sub.title}
+                delay={idx * 0.07}
+                containerClassName="aspect-[4/3] w-full bg-[#F5F5F5]"
+                className="object-cover"
+              />
+            ))}
+          </div>
+          <div className="mt-12 border-b border-[#E6E6E6]" />
+        </div>
+      </section>
+
+      {/* OUR BRANDS in Watch Pages Centered Discovery Style */}
+      <section id="o2-our-brands" className="w-full bg-white">
+        <div className="mx-auto max-w-[1320px] px-4 py-12 text-center sm:px-8">
+          <h2 className="text-[22px] font-semibold uppercase tracking-[0.05em] text-[#1C1C1C]">
+            OUR BRANDS
+          </h2>
+
+          <BrandMarqueeSlider variant="option2" onSelectBrand={onViewAll} />
+        </div>
+      </section>
+    </>
+  );
+}
