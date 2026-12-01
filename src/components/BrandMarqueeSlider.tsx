@@ -2,7 +2,7 @@ import { motion } from 'motion/react';
 import { BRAND_LOGOS, type BrandLogoItem } from '../data/homepageData';
 
 interface BrandMarqueeSliderProps {
-  variant: 'option1' | 'option2' | 'option3' | 'option4' | 'option5';
+  variant: 'option1' | 'option2' | 'option3' | 'option4';
   onSelectBrand?: () => void;
 }
 
@@ -44,7 +44,7 @@ function MarqueeRow({
                 tabIndex={isDuplicate ? -1 : undefined}
                 onClick={onSelectBrand}
                 aria-label={isDuplicate ? undefined : `${brand.name} brand collection`}
-                className={`group relative flex h-[152px] w-[192px] items-center justify-center overflow-hidden border bg-white p-2 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1D1D1B]/40 hover:shadow-md sm:h-[172px] sm:w-[216px] sm:p-2.5 ${cardBorder}`}
+                className={`group relative flex h-[118px] w-[150px] items-center justify-center overflow-hidden border bg-white p-2 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1D1D1B]/40 hover:shadow-md sm:h-[172px] sm:w-[216px] sm:p-2.5 ${cardBorder}`}
               >
                 <motion.img
                   src={brand.image}
@@ -72,20 +72,13 @@ export default function BrandMarqueeSlider({
   variant,
   onSelectBrand,
 }: BrandMarqueeSliderProps) {
-  const fadeBgFrom =
-    variant === 'option1'
-      ? 'from-[#F2F1EC]'
-      : variant === 'option5'
-        ? 'from-[#EFEEE9]'
-        : 'from-white';
+  const fadeBgFrom = variant === 'option1' ? 'from-[#F2F1EC]' : 'from-white';
   const cardBorder =
     variant === 'option1'
       ? 'rounded-[2px] border-[#E5E3DB]'
       : variant === 'option3'
         ? 'rounded-[4px] border-[#E5E5E5]'
-        : variant === 'option5'
-          ? 'rounded-[14px] border-[#D8D3C6]'
-          : 'rounded-none border-[#E6E6E6]';
+        : 'rounded-none border-[#E6E6E6]';
 
   return (
     <div className="relative mt-8 overflow-hidden">

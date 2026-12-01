@@ -51,9 +51,9 @@ export default function LuxuryWatchCanvas() {
       ctx.translate(sx, sy);
 
       const wellGrad = ctx.createRadialGradient(-sr * 0.25, -sr * 0.25, sr * 0.1, 0, 0, sr);
-      wellGrad.addColorStop(0, '#132620');
-      wellGrad.addColorStop(0.75, '#091511');
-      wellGrad.addColorStop(1, '#040907');
+      wellGrad.addColorStop(0, '#161616');
+      wellGrad.addColorStop(0.75, '#090909');
+      wellGrad.addColorStop(1, '#000000');
       ctx.beginPath();
       ctx.arc(0, 0, sr, 0, Math.PI * 2);
       ctx.fillStyle = wellGrad;
@@ -134,10 +134,10 @@ export default function LuxuryWatchCanvas() {
         h * 0.5,
         Math.max(w, h) * 0.85
       );
-      bgGrad.addColorStop(0, '#1B2421');
-      bgGrad.addColorStop(0.35, '#101518');
-      bgGrad.addColorStop(0.7, '#090B0E');
-      bgGrad.addColorStop(1, '#050608');
+      bgGrad.addColorStop(0, '#141414');
+      bgGrad.addColorStop(0.35, '#0A0A0A');
+      bgGrad.addColorStop(0.7, '#040404');
+      bgGrad.addColorStop(1, '#000000');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, w, h);
 
@@ -151,8 +151,8 @@ export default function LuxuryWatchCanvas() {
             : Math.min(w * 0.34, 140);
 
       const haloGrad = ctx.createRadialGradient(cx, cy, watchScale * 0.4, cx, cy, watchScale * 2.15);
-      haloGrad.addColorStop(0, 'rgba(205, 172, 114, 0.22)');
-      haloGrad.addColorStop(0.45, 'rgba(28, 72, 58, 0.14)');
+      haloGrad.addColorStop(0, 'rgba(205, 172, 114, 0.18)');
+      haloGrad.addColorStop(0.45, 'rgba(255, 255, 255, 0.04)');
       haloGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = haloGrad;
       ctx.fillRect(0, 0, w, h);
@@ -305,7 +305,7 @@ export default function LuxuryWatchCanvas() {
 
       ctx.beginPath();
       ctx.arc(0, 0, watchScale * 0.955, 0, Math.PI * 2);
-      ctx.fillStyle = '#0D1311';
+      ctx.fillStyle = '#080808';
       ctx.fill();
       ctx.strokeStyle = 'rgba(232, 208, 160, 0.55)';
       ctx.lineWidth = 1.5;
@@ -320,10 +320,10 @@ export default function LuxuryWatchCanvas() {
         0,
         dialR
       );
-      dialGrad.addColorStop(0, '#1D4A3B');
-      dialGrad.addColorStop(0.55, '#102C23');
-      dialGrad.addColorStop(0.88, '#081813');
-      dialGrad.addColorStop(1, '#040C09');
+      dialGrad.addColorStop(0, '#1F1F1F');
+      dialGrad.addColorStop(0.55, '#111111');
+      dialGrad.addColorStop(0.88, '#070707');
+      dialGrad.addColorStop(1, '#000000');
       ctx.beginPath();
       ctx.arc(0, 0, dialR, 0, Math.PI * 2);
       ctx.fillStyle = dialGrad;
@@ -500,7 +500,7 @@ export default function LuxuryWatchCanvas() {
       ctx.stroke();
       ctx.beginPath();
       ctx.arc(-dialR * 0.18, 0, 4.2, 0, Math.PI * 2);
-      ctx.fillStyle = '#143329';
+      ctx.fillStyle = '#111111';
       ctx.fill();
       ctx.strokeStyle = '#E8C988';
       ctx.lineWidth = 1.8;

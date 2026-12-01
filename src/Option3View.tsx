@@ -82,6 +82,7 @@ export default function Option3View({
           wishlistIds={wishlistIds}
           onToggleWishlist={handleToggleWishlist}
           onSelectProduct={setSelectedProduct}
+          onAddToBag={onAddToBag}
           onViewAll={() => setCatalogState({ mode: 'all', query: '' })}
         />
 
@@ -104,6 +105,7 @@ export default function Option3View({
           wishlistIds={wishlistIds}
           onToggleWishlist={handleToggleWishlist}
           onSelectProduct={setSelectedProduct}
+          onAddToBag={onAddToBag}
           onViewAll={() => setCatalogState({ mode: 'all', query: '' })}
         />
 
@@ -116,6 +118,7 @@ export default function Option3View({
           wishlistIds={wishlistIds}
           onToggleWishlist={handleToggleWishlist}
           onSelectProduct={setSelectedProduct}
+          onAddToBag={onAddToBag}
           onViewAll={() => setCatalogState({ mode: 'all', query: '' })}
         />
 
@@ -150,6 +153,7 @@ export default function Option3View({
         wishlistIds={wishlistIds}
         onClose={() => setCatalogState(null)}
         onSelectProduct={setSelectedProduct}
+        onAddToBag={onAddToBag}
       />
 
       <CartDrawer

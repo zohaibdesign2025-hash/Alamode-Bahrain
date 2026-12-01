@@ -80,7 +80,7 @@ export default function Option3Header({
           >
             <Heart className="h-[18px] w-[18px]" strokeWidth={1.6} />
             {wishlistCount > 0 && (
-              <span className="absolute -right-1 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#222222] px-1 text-[10px] font-semibold text-white tabular-nums">
+              <span className="absolute -right-1 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#000000] px-1 text-[10px] font-semibold text-white tabular-nums">
                 {wishlistCount}
               </span>
             )}
@@ -94,7 +94,7 @@ export default function Option3Header({
           >
             <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.6} />
             {cartCount > 0 && (
-              <span className="absolute -right-1 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#222222] px-1 text-[10px] font-semibold text-white tabular-nums">
+              <span className="absolute -right-1 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#000000] px-1 text-[10px] font-semibold text-white tabular-nums">
                 {cartCount}
               </span>
             )}
@@ -114,7 +114,7 @@ export default function Option3Header({
                   href={item.href.replace('#', '#o3-')}
                   className={`shrink-0 whitespace-nowrap text-[13px] tracking-[0.01em] transition-colors hover:underline ${
                     isOffers
-                      ? 'font-medium text-[#C81E1E]'
+                      ? 'font-semibold text-[#000000]'
                       : 'font-normal text-[#222222] hover:text-black'
                   }`}
                 >
@@ -160,7 +160,7 @@ export default function Option3Header({
                 href={item.href.replace('#', '#o3-')}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`py-2 text-[13px] ${
-                  item.label === 'OFFERS' ? 'font-medium text-[#C81E1E]' : 'text-[#222222]'
+                  item.label === 'OFFERS' ? 'font-semibold text-[#000000]' : 'text-[#222222]'
                 }`}
               >
                 {item.label}

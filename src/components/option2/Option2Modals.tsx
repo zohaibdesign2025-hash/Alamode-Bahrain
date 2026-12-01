@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Heart, Search, ShoppingBag, X } from 'lucide-react';
 import AnimatedImage from '../AnimatedImage';
+import { HoverAddToBagControl, ProductStatusBadge } from '../ProductCardControls';
 import { ALL_CATALOG_ITEMS, type ProductItem } from '../../data/homepageData';
 
 interface ProductQuickModalProps {
@@ -19,6 +20,7 @@ export function Option2ProductModal({
   onAddToBag,
 }: ProductQuickModalProps) {
   if (!product) return null;
+  const isOutOfStock = product.badge === 'OUT OF STOCK';
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
@@ -33,13 +35,14 @@ export function Option2ProductModal({
           <X className="h-5 w-5" />
         </button>
 
-        <div className="flex aspect-square items-center justify-center bg-[#F7F7F7] p-8">
+        <div className="relative flex aspect-square items-center justify-center bg-[#F7F7F7] p-8">
+          <ProductStatusBadge badge={product.badge} />
           <img
             src={product.image}
             alt={`${product.brand} ${product.name}`}
             className={`max-h-full max-w-full ${
               product.isStudioCutout ? 'object-contain' : 'h-full w-full object-cover'
-            }`}
+            } ${isOutOfStock ? 'opacity-65 grayscale-[25%]' : ''}`}
           />
         </div>
 
@@ -56,6 +59,11 @@ export function Option2ProductModal({
             </p>
             <p className="mt-3 text-[15px] font-semibold text-[#1C1C1C] tabular-nums">
               {product.priceBHD}
+              {product.originalPriceBHD && (
+                <span className="ml-2 text-[13px] font-normal text-[#8A8A8A] line-through">
+                  {product.originalPriceBHD}
+                </span>
+              )}
             </p>
             <p className="font-editorial mt-4 text-[14.5px] leading-[1.55] text-[#444444]">
               {product.description}
@@ -70,14 +78,20 @@ export function Option2ProductModal({
           <div className="mt-7 flex gap-3">
             <button
               type="button"
+              disabled={isOutOfStock}
               onClick={() => {
+                if (isOutOfStock) return;
                 onAddToBag(product);
                 onClose();
               }}
-              className="inline-flex h-[42px] flex-1 items-center justify-center gap-2 rounded-[3px] bg-[#000000] px-5 text-[11px] font-semibold uppercase tracking-[0.11em] text-white transition-colors hover:bg-[#222222]"
+              className={`inline-flex h-[42px] flex-1 items-center justify-center gap-2 rounded-[3px] px-5 text-[11px] font-semibold uppercase tracking-[0.11em] transition-colors ${
+                isOutOfStock
+                  ? 'cursor-not-allowed border border-[#DFDDD5] bg-[#F2F1EC] text-[#75736C]'
+                  : 'bg-[#000000] text-white hover:bg-[#222222]'
+              }`}
             >
               <ShoppingBag className="h-4 w-4" strokeWidth={1.6} />
-              ADD TO BAG
+              {isOutOfStock ? 'OUT OF STOCK' : 'ADD TO BAG'}
             </button>
             <button
               type="button"
@@ -108,6 +122,7 @@ interface CatalogModalProps {
   wishlistIds: string[];
   onClose: () => void;
   onSelectProduct: (product: ProductItem) => void;
+  onAddToBag: (product: ProductItem) => void;
 }
 
 export function Option2CatalogModal({
@@ -116,6 +131,7 @@ export function Option2CatalogModal({
   wishlistIds,
   onClose,
   onSelectProduct,
+  onAddToBag,
 }: CatalogModalProps) {
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<string>('ALL');
@@ -193,36 +209,66 @@ export function Option2CatalogModal({
           </p>
         ) : (
           <div className="mt-6 grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-5">
-            {filtered.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  onClose();
-                  onSelectProduct(item);
-                }}
-                className="group text-center"
-              >
-                <AnimatedImage
-                  src={item.image}
-                  alt={item.name}
-                  isCutout={item.isStudioCutout}
-                  containerClassName="aspect-[305/392] w-full border border-[#F0F0F0] bg-white"
-                  className={
-                    item.isStudioCutout ? 'object-contain p-3' : 'object-cover'
-                  }
-                />
-                <p className="mt-2.5 text-[10px] font-semibold uppercase tracking-[0.06em] text-[#1C1C1C]">
-                  {item.brand}
-                </p>
-                <p className="font-editorial line-clamp-1 text-[13px] text-[#555555]">
-                  {item.name}
-                </p>
-                <p className="mt-0.5 text-[11px] font-medium text-[#1C1C1C] tabular-nums">
-                  {item.priceBHD}
-                </p>
-              </button>
-            ))}
+            {filtered.map((item) => {
+              const isOutOfStock = item.badge === 'OUT OF STOCK';
+              return (
+                <div key={item.id} className="group text-center">
+                  <div className="relative aspect-[305/392] w-full border border-[#F0F0F0] bg-white">
+                    <ProductStatusBadge badge={item.badge} />
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onClose();
+                        onSelectProduct(item);
+                      }}
+                      aria-label={`View ${item.brand} ${item.name}`}
+                      className="block h-full w-full"
+                    >
+                      <AnimatedImage
+                        src={item.image}
+                        alt={item.name}
+                        isCutout={item.isStudioCutout}
+                        containerClassName="h-full w-full bg-white"
+                        className={`${
+                          item.isStudioCutout ? 'object-contain p-3' : 'object-cover'
+                        } ${isOutOfStock ? 'opacity-65 grayscale-[25%]' : ''}`}
+                      />
+                    </button>
+
+                    <HoverAddToBagControl
+                      product={item}
+                      onAddToBag={onAddToBag}
+                      compact
+                    />
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onSelectProduct(item);
+                    }}
+                    className="mt-2.5 block w-full text-center"
+                  >
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#1C1C1C]">
+                      {item.brand}
+                    </p>
+                    <p className="font-editorial line-clamp-1 text-[13px] text-[#555555]">
+                      {item.name}
+                    </p>
+                    <p className="mt-0.5 text-[11px] font-medium text-[#1C1C1C] tabular-nums">
+                      {item.priceBHD}
+                      {item.originalPriceBHD && (
+                        <span className="ml-1 text-[10px] font-normal text-[#8A8A8A] line-through">
+                          {item.originalPriceBHD}
+                        </span>
+                      )}
+                    </p>
+                  </button>
+                </div>
+              );
+            })}
           </div>
         )}
       </div>

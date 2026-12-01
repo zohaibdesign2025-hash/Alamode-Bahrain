@@ -3,11 +3,10 @@ import Option1View from './Option1View';
 import Option2View from './Option2View';
 import Option3View from './Option3View';
 import Option4View from './Option4View';
-import Option5View from './Option5View';
 import type { CartEntry } from './components/CartDrawer';
 import type { ProductItem } from './data/homepageData';
 
-type DesignOption = 'option1' | 'option2' | 'option3' | 'option4' | 'option5';
+type DesignOption = 'option1' | 'option2' | 'option3' | 'option4';
 
 function getInitialOption(): DesignOption {
   const params = new URLSearchParams(window.location.search);
@@ -16,8 +15,7 @@ function getInitialOption(): DesignOption {
   if (opt === '2') return 'option2';
   if (opt === '3') return 'option3';
   if (opt === '4') return 'option4';
-  if (opt === '5') return 'option5';
-  return 'option5';
+  return 'option1';
 }
 
 export default function App() {
@@ -33,9 +31,7 @@ export default function App() {
           ? '2'
           : activeOption === 'option3'
             ? '3'
-            : activeOption === 'option4'
-              ? '4'
-              : '5';
+            : '4';
     url.searchParams.set('option', paramVal);
     window.history.replaceState({}, '', url.toString());
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
@@ -94,15 +90,8 @@ export default function App() {
           onUpdateQty={handleUpdateQty}
           onRemove={handleRemove}
         />
-      ) : activeOption === 'option4' ? (
-        <Option4View
-          cart={cart}
-          onAddToBag={handleAddToBag}
-          onUpdateQty={handleUpdateQty}
-          onRemove={handleRemove}
-        />
       ) : (
-        <Option5View
+        <Option4View
           cart={cart}
           onAddToBag={handleAddToBag}
           onUpdateQty={handleUpdateQty}
@@ -110,7 +99,7 @@ export default function App() {
         />
       )}
 
-      {/* Centered Design Option Switcher for Option 1 through Option 5 */}
+      {/* Centered Design Option Switcher for Option 1 through Option 4 */}
       <div
         role="group"
         aria-label="Design option switcher"
@@ -159,17 +148,6 @@ export default function App() {
           }`}
         >
           Option 4
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveOption('option5')}
-          className={`rounded-[2px] px-2.5 py-1.5 text-[11px] font-medium tracking-[0.04em] transition-colors sm:px-3.5 ${
-            activeOption === 'option5'
-              ? 'bg-[#000000] text-white'
-              : 'text-[#333333] hover:bg-[#EFEEE9]'
-          }`}
-        >
-          Option 5
         </button>
       </div>
     </>

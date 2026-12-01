@@ -80,6 +80,7 @@ export default function Option4View({
           wishlistIds={wishlistIds}
           onToggleWishlist={handleToggleWishlist}
           onSelectProduct={setSelectedProduct}
+          onAddToBag={onAddToBag}
           onViewAll={() => setCatalogState({ mode: 'all', query: '' })}
         />
 
@@ -98,6 +99,7 @@ export default function Option4View({
           showCollectionTag="SPECIAL OFFER"
           onToggleWishlist={handleToggleWishlist}
           onSelectProduct={setSelectedProduct}
+          onAddToBag={onAddToBag}
           onViewAll={() => setCatalogState({ mode: 'all', query: '' })}
         />
 
@@ -111,6 +113,7 @@ export default function Option4View({
           showCollectionTag="AIGNER COLLECTION"
           onToggleWishlist={handleToggleWishlist}
           onSelectProduct={setSelectedProduct}
+          onAddToBag={onAddToBag}
           onViewAll={() => setCatalogState({ mode: 'all', query: '' })}
         />
 
@@ -140,6 +143,7 @@ export default function Option4View({
         wishlistIds={wishlistIds}
         onClose={() => setCatalogState(null)}
         onSelectProduct={setSelectedProduct}
+        onAddToBag={onAddToBag}
       />
 
       <CartDrawer

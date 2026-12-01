@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Headphones, Lock, ThumbsUp, Truck } from 'lucide-react';
 import AnimatedImage from '../AnimatedImage';
 import BrandMarqueeSlider from '../BrandMarqueeSlider';
+import { HoverAddToBagControl, ProductStatusBadge } from '../ProductCardControls';
 import {
   ACCESSORIES_CATEGORY_CONTENT,
   ACCESSORIES_ITEMS,
@@ -20,18 +21,18 @@ const badgeIcons = {
 
 export function Option2StoresNavyBand() {
   return (
-    <section id="o2-stores-intro" className="my-4 w-full bg-[#122236]">
-      <div className="relative mx-auto max-w-[1320px] px-4 py-14 text-center sm:px-8">
+    <section id="o2-stores-intro" className="my-4 w-full bg-[#000000]">
+      <div className="relative mx-auto max-w-[1320px] px-4 py-10 text-center sm:px-8 sm:py-14">
         <div className="mx-auto max-w-[740px]">
-          <h2 className="text-[24px] font-semibold uppercase tracking-[0.04em] text-white sm:text-[28px]">
+          <h2 className="text-[21px] font-semibold uppercase tracking-[0.04em] text-white sm:text-[28px]">
             {STORES_INTRO.heading}
           </h2>
-          <p className="font-editorial mt-4 text-[16.5px] leading-[1.6] text-white/90">
+          <p className="font-editorial mt-3 text-[15px] leading-[1.6] text-white/90 sm:mt-4 sm:text-[16.5px]">
             {STORES_INTRO.body}
           </p>
           <a
             href="#o2-our-brands"
-            className="mt-6 inline-flex h-[40px] min-w-[230px] items-center justify-center rounded-[3px] border border-white/25 bg-[#000000] px-8 text-[11px] font-semibold uppercase tracking-[0.11em] text-white transition-colors hover:bg-[#222222]"
+            className="mt-6 inline-flex h-[40px] min-w-[230px] items-center justify-center rounded-[3px] border border-white/45 bg-[#000000] px-8 text-[11px] font-semibold uppercase tracking-[0.11em] text-white transition-colors hover:bg-[#1C1C1C]"
           >
             {STORES_INTRO.ctaLabel}
           </a>
@@ -60,15 +61,18 @@ export function Option2StoresNavyBand() {
 
 interface Option2CategoryProps {
   onSelectProduct: (product: ProductItem) => void;
+  onAddToBag: (product: ProductItem) => void;
   onViewAll: () => void;
 }
 
 function Option2AccessoriesTwoRowSlider({
   items,
   onSelectProduct,
+  onAddToBag,
 }: {
   items: ProductItem[];
   onSelectProduct: (product: ProductItem) => void;
+  onAddToBag: (product: ProductItem) => void;
 }) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [canScrollPrev, setCanScrollPrev] = useState(false);
@@ -132,34 +136,59 @@ function Option2AccessoriesTwoRowSlider({
       <div
         ref={trackRef}
         onScroll={updateScrollState}
-        className="no-scrollbar grid grid-flow-col grid-rows-2 auto-cols-[calc(50%-8px)] gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 sm:auto-cols-[calc(33.333%-13.33px)] sm:gap-5 lg:auto-cols-[calc(25%-15px)]"
+        className="no-scrollbar grid grid-flow-col grid-rows-1 auto-cols-[58%] gap-3.5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 sm:grid-rows-2 sm:auto-cols-[calc(33.333%-13.33px)] sm:gap-5 lg:auto-cols-[calc(25%-15px)]"
       >
-        {items.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => onSelectProduct(item)}
-            className="group snap-start text-center"
-          >
-            <AnimatedImage
-              src={item.image}
-              alt={item.name}
-              isCutout
-              alwaysVisible
-              containerClassName="aspect-[305/392] w-full border border-[#F0F0F0] bg-white"
-              className="object-contain p-2.5"
-            />
-            <p className="mt-2.5 text-[10px] font-semibold uppercase tracking-[0.07em] text-[#1C1C1C]">
-              {item.brand}
-            </p>
-            <p className="font-editorial line-clamp-1 text-[13px] text-[#4A4A4A]">
-              {item.name}
-            </p>
-            <p className="mt-0.5 text-[11px] font-semibold text-[#1C1C1C] tabular-nums">
-              {item.priceBHD}
-            </p>
-          </button>
-        ))}
+        {items.map((item) => {
+          const isOutOfStock = item.badge === 'OUT OF STOCK';
+          return (
+            <div key={item.id} className="group snap-start text-center">
+              <div className="relative aspect-[305/392] w-full border border-[#F0F0F0] bg-white">
+                <ProductStatusBadge badge={item.badge} />
+
+                <button
+                  type="button"
+                  onClick={() => onSelectProduct(item)}
+                  aria-label={`View ${item.brand} ${item.name}`}
+                  className="block h-full w-full"
+                >
+                  <AnimatedImage
+                    src={item.image}
+                    alt={item.name}
+                    isCutout
+                    alwaysVisible
+                    containerClassName="h-full w-full bg-white"
+                    className={`object-contain p-2.5 ${
+                      isOutOfStock ? 'opacity-65 grayscale-[25%]' : ''
+                    }`}
+                  />
+                </button>
+
+                <HoverAddToBagControl product={item} onAddToBag={onAddToBag} />
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onSelectProduct(item)}
+                className="mt-2.5 block w-full text-center"
+              >
+                <p className="text-[10px] font-semibold uppercase tracking-[0.07em] text-[#1C1C1C]">
+                  {item.brand}
+                </p>
+                <p className="font-editorial line-clamp-1 text-[13px] text-[#4A4A4A]">
+                  {item.name}
+                </p>
+                <p className="mt-0.5 text-[11px] font-semibold text-[#1C1C1C] tabular-nums">
+                  {item.priceBHD}
+                  {item.originalPriceBHD && (
+                    <span className="ml-1 text-[10px] font-normal text-[#8A8A8A] line-through">
+                      {item.originalPriceBHD}
+                    </span>
+                  )}
+                </p>
+              </button>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
@@ -167,6 +196,7 @@ function Option2AccessoriesTwoRowSlider({
 
 export function Option2CategorySections({
   onSelectProduct,
+  onAddToBag,
   onViewAll,
 }: Option2CategoryProps) {
   return (
@@ -205,12 +235,12 @@ export function Option2CategorySections({
             </div>
           </div>
 
-          <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="no-scrollbar mt-6 flex gap-3.5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-1 md:mt-7 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:pb-0">
             {WATCHES_CATEGORY_CONTENT.subImages.map((sub, idx) => (
               <div
                 key={sub.id}
                 onClick={onViewAll}
-                className="group cursor-pointer"
+                className="group w-[70%] shrink-0 cursor-pointer snap-start sm:w-[46%] md:w-auto"
               >
                 <AnimatedImage
                   src={sub.image}
@@ -225,7 +255,7 @@ export function Option2CategorySections({
               </div>
             ))}
           </div>
-          <div className="mt-12 border-b border-[#E6E6E6]" />
+          <div className="mt-9 border-b border-[#E6E6E6] sm:mt-12" />
         </div>
       </section>
 
@@ -266,6 +296,7 @@ export function Option2CategorySections({
           <Option2AccessoriesTwoRowSlider
             items={ACCESSORIES_ITEMS.slice(1)}
             onSelectProduct={onSelectProduct}
+            onAddToBag={onAddToBag}
           />
           <div className="mt-12 border-b border-[#E6E6E6]" />
         </div>
@@ -278,21 +309,21 @@ export function Option2CategorySections({
             src={TRADITIONAL_CATEGORY_CONTENT.mainImage}
             alt="Traditional Wear Showcase"
             ambientDrift
-            containerClassName="aspect-[16/9] w-full bg-[#F5F5F5] md:aspect-[21/9]"
+            containerClassName="aspect-[16/10] w-full bg-[#F5F5F5] sm:aspect-[16/9] md:aspect-[21/9]"
             className="object-cover"
           />
 
-          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-12">
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-6">
             <div className="md:col-span-5">
               <p className="text-[10.5px] font-medium uppercase tracking-[0.08em] text-[#666666]">
                 {TRADITIONAL_CATEGORY_CONTENT.eyebrow}
               </p>
-              <h2 className="mt-1 text-[24px] font-semibold uppercase tracking-[0.03em] text-[#1C1C1C]">
+              <h2 className="mt-1 text-[22px] font-semibold uppercase tracking-[0.03em] text-[#1C1C1C] sm:text-[24px]">
                 {TRADITIONAL_CATEGORY_CONTENT.title}
               </h2>
             </div>
             <div className="md:col-span-7">
-              <p className="font-editorial text-[15.5px] leading-[1.55] text-[#333333]">
+              <p className="font-editorial text-[15px] leading-[1.55] text-[#333333] sm:text-[15.5px]">
                 {TRADITIONAL_CATEGORY_CONTENT.description}
               </p>
               <button
@@ -305,19 +336,23 @@ export function Option2CategorySections({
             </div>
           </div>
 
-          <div className="mt-8 grid grid-cols-2 gap-5 md:grid-cols-4">
+          <div className="no-scrollbar mt-7 flex gap-3.5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-1 md:mt-8 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:pb-0">
             {TRADITIONAL_CATEGORY_CONTENT.subImages.map((sub, idx) => (
-              <AnimatedImage
+              <div
                 key={sub.id}
-                src={sub.image}
-                alt={sub.title}
-                delay={idx * 0.07}
-                containerClassName="aspect-[4/3] w-full bg-[#F5F5F5]"
-                className="object-cover"
-              />
+                className="w-[62%] shrink-0 snap-start sm:w-[42%] md:w-auto"
+              >
+                <AnimatedImage
+                  src={sub.image}
+                  alt={sub.title}
+                  delay={idx * 0.07}
+                  containerClassName="aspect-[4/3] w-full bg-[#F5F5F5]"
+                  className="object-cover"
+                />
+              </div>
             ))}
           </div>
-          <div className="mt-12 border-b border-[#E6E6E6]" />
+          <div className="mt-9 border-b border-[#E6E6E6] sm:mt-12" />
         </div>
       </section>
 

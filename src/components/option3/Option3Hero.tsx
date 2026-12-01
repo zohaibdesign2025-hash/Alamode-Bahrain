@@ -11,22 +11,22 @@ export default function Option3Hero({ onShopNow }: Option3HeroProps) {
   const currentSlide = OPTION1_HERO_SLIDES[activeSlideIndex];
 
   return (
-    <section id="o3-top" className="w-full bg-white pt-6 pb-8 sm:pt-8 sm:pb-12">
+    <section id="o3-top" className="w-full bg-white pt-4 pb-6 sm:pt-8 sm:pb-12">
       <div className="mx-auto max-w-[1360px] px-4 sm:px-8">
         {/* Farfetch Asymmetric Split Hero: Left White Editorial Column / Right Full-Bleed Visual */}
         <div
           id="o3-stores-intro"
-          className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10"
+          className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10"
         >
           <div className="lg:col-span-5 lg:pr-4">
-            <h1 className="font-ff-serif text-[34px] font-normal leading-[1.15] tracking-[-0.015em] text-[#222222] sm:text-[42px]">
+            <h1 className="font-ff-serif text-[28px] font-normal leading-[1.15] tracking-[-0.015em] text-[#222222] sm:text-[42px]">
               {STORES_INTRO.heading}
             </h1>
-            <p className="mt-4 text-[15px] leading-[1.6] text-[#222222]">
+            <p className="mt-3 text-[14px] leading-[1.6] text-[#222222] sm:mt-4 sm:text-[15px]">
               {STORES_INTRO.body}
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-6">
               <button
                 type="button"
                 onClick={onShopNow}

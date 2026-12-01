@@ -1,15 +1,16 @@
 import { Facebook, Instagram, MessageCircle, Phone } from 'lucide-react';
 import AppStoreBadges from '../AppStoreBadges';
+import FooterAccordion from '../FooterAccordion';
 import PaymentStrip from '../PaymentStrip';
 import { FOOTER_CONTENT } from '../../data/homepageData';
 
 export default function Option3Footer() {
   return (
-    <footer className="w-full bg-[#F2F2F2] text-[#222222]">
-      <div className="mx-auto max-w-[1360px] px-4 py-12 sm:px-8">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="w-full bg-[#F2F2F2] pb-16 text-[#222222] sm:pb-14">
+      <div className="mx-auto max-w-[1360px] px-4 py-10 sm:px-8 sm:py-12">
+        <div className="grid grid-cols-1 gap-0 md:grid-cols-4 md:gap-10">
           {/* Column 1: Brand Description */}
-          <div>
+          <div className="pb-6 md:pb-0">
             <img
               src="/assets/aistudio/logo_adc77c6c.png"
               alt="A La Mode"
@@ -21,10 +22,12 @@ export default function Option3Footer() {
           </div>
 
           {/* Column 2: Categories */}
-          <div>
-            <h4 className="text-[13px] font-semibold text-[#222222]">
-              Categories
-            </h4>
+          <FooterAccordion
+            title="Categories"
+            headingClassName="text-[13px] font-semibold text-[#222222]"
+            borderClassName="border-[#DFDFDF]"
+            iconClassName="text-[#000000]"
+          >
             <ul className="mt-3 space-y-2 text-[13px] text-[#444444]">
               {FOOTER_CONTENT.categoriesLinks.map((label) => (
                 <li key={label}>
@@ -34,11 +37,15 @@ export default function Option3Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </FooterAccordion>
 
           {/* Column 3: Sitemap */}
-          <div>
-            <h4 className="text-[13px] font-semibold text-[#222222]">Sitemap</h4>
+          <FooterAccordion
+            title="Sitemap"
+            headingClassName="text-[13px] font-semibold text-[#222222]"
+            borderClassName="border-[#DFDFDF]"
+            iconClassName="text-[#000000]"
+          >
             <ul className="mt-3 space-y-2 text-[13px] text-[#444444]">
               {FOOTER_CONTENT.sitemapLinks.map((label) => (
                 <li key={label}>
@@ -48,13 +55,16 @@ export default function Option3Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </FooterAccordion>
 
-          {/* Column 4: Contact Us, App Download Content in Farfetch Style & Socials */}
-          <div>
-            <h4 className="text-[13px] font-semibold text-[#222222]">
-              Contact Us
-            </h4>
+          {/* Column 4: Contact Us, App Download & Socials */}
+          <FooterAccordion
+            title="Contact Us"
+            defaultOpen
+            headingClassName="text-[13px] font-semibold text-[#222222]"
+            borderClassName="border-[#DFDFDF]"
+            iconClassName="text-[#000000]"
+          >
             <div className="mt-3 space-y-2 text-[13px] text-[#444444] tabular-nums">
               <p className="flex items-center gap-2">
                 <Phone className="h-3.5 w-3.5" />
@@ -68,7 +78,7 @@ export default function Option3Footer() {
 
             <AppStoreBadges href="#o3-top" className="mt-4" />
 
-            <div className="mt-5 flex items-center gap-3.5 text-[#222222]">
+            <div className="mt-5 flex items-center gap-3.5 text-[#000000]">
               <a
                 href="#o3-top"
                 aria-label="Facebook"
@@ -91,7 +101,7 @@ export default function Option3Footer() {
                 <MessageCircle className="h-4 w-4" strokeWidth={1.7} />
               </a>
             </div>
-          </div>
+          </FooterAccordion>
         </div>
       </div>
 

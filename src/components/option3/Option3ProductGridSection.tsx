@@ -1,5 +1,6 @@
 import { Heart } from 'lucide-react';
 import AnimatedImage from '../AnimatedImage';
+import { HoverAddToBagControl, ProductStatusBadge } from '../ProductCardControls';
 import type { ProductItem } from '../../data/homepageData';
 
 interface Option3ProductGridSectionProps {
@@ -10,6 +11,7 @@ interface Option3ProductGridSectionProps {
   wishlistIds: string[];
   onToggleWishlist: (id: string) => void;
   onSelectProduct: (product: ProductItem) => void;
+  onAddToBag: (product: ProductItem) => void;
   onViewAll: () => void;
 }
 
@@ -21,32 +23,39 @@ export default function Option3ProductGridSection({
   wishlistIds,
   onToggleWishlist,
   onSelectProduct,
+  onAddToBag,
   onViewAll,
 }: Option3ProductGridSectionProps) {
   return (
-    <section id={id} className="w-full bg-white py-8 sm:py-10">
+    <section id={id} className="w-full bg-white py-7 sm:py-10">
       <div className="mx-auto max-w-[1360px] px-4 sm:px-8">
         {/* Farfetch Header Row: Left Title + Top-Right Bordered Action Button */}
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 className="text-[20px] font-normal tracking-[-0.01em] text-[#222222] sm:text-[22px]">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-[18px] font-normal tracking-[-0.01em] text-[#222222] sm:text-[22px]">
             {heading}
           </h2>
           <button
             type="button"
             onClick={onViewAll}
-            className="inline-flex h-9 items-center justify-center rounded-[4px] bg-[#000000] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#222222]"
+            className="inline-flex h-8 shrink-0 items-center justify-center rounded-[4px] bg-[#000000] px-3.5 text-[12px] font-medium text-white transition-colors hover:bg-[#222222] sm:h-9 sm:px-4 sm:text-[13px]"
           >
             {ctaLabel}
           </button>
         </div>
 
-        {/* Farfetch 4-Column Neutral #F6F6F6 Product Cards with Top-Right Heart & Clean Left Metadata */}
-        <div className="mt-5 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+        {/* Horizontal Scroller on Mobile/Tablet + Farfetch 4-Column Desktop Grid */}
+        <div className="no-scrollbar mt-5 flex gap-3.5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 sm:gap-5 lg:grid lg:grid-cols-4 lg:overflow-visible lg:pb-0">
           {products.map((product, idx) => {
             const wishlisted = wishlistIds.includes(product.id);
+            const isOutOfStock = product.badge === 'OUT OF STOCK';
             return (
-              <div key={product.id} className="group flex flex-col text-left">
+              <div
+                key={product.id}
+                className="group flex w-[58%] shrink-0 snap-start flex-col text-left sm:w-[38%] lg:w-auto"
+              >
                 <div className="relative aspect-[305/375] w-full bg-[#F6F6F6]">
+                  <ProductStatusBadge badge={product.badge} />
+
                   <button
                     type="button"
                     onClick={() => onToggleWishlist(product.id)}
@@ -73,13 +82,15 @@ export default function Option3ProductGridSection({
                       isCutout={product.isStudioCutout}
                       delay={Math.min(idx * 0.04, 0.25)}
                       containerClassName="h-full w-full bg-[#F6F6F6]"
-                      className={
+                      className={`${
                         product.isStudioCutout
                           ? 'object-contain p-5 mix-blend-multiply'
                           : 'object-cover'
-                      }
+                      } ${isOutOfStock ? 'opacity-65 grayscale-[25%]' : ''}`}
                     />
                   </button>
+
+                  <HoverAddToBagControl product={product} onAddToBag={onAddToBag} />
                 </div>
 
                 <button
@@ -87,7 +98,15 @@ export default function Option3ProductGridSection({
                   onClick={() => onSelectProduct(product)}
                   className="mt-3 text-left"
                 >
-                  <p className="text-[12px] text-[#757575]">
+                  <p
+                    className={`text-[12px] ${
+                      product.badge === 'SALE'
+                        ? 'font-semibold text-[#000000]'
+                        : product.badge === 'OUT OF STOCK'
+                          ? 'font-semibold text-[#6E6C66]'
+                          : 'text-[#757575]'
+                    }`}
+                  >
                     {product.badge ? product.badge : product.category}
                   </p>
                   <p className="mt-0.5 text-[14px] font-bold text-[#222222]">

@@ -33,20 +33,20 @@ export function Option4ThreeColEditorial({
   return (
     <section
       id={id}
-      className="w-full border-t border-[#EBEBEB] bg-white py-10 sm:py-12"
+      className="w-full border-t border-[#EBEBEB] bg-white py-8 sm:py-12"
     >
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
         <h2 className="font-mo-serif text-center text-[15px] font-normal uppercase tracking-[0.14em] text-[#1C1C1C] sm:text-[17px]">
           {sectionHeading}
         </h2>
 
-        <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className="no-scrollbar mt-6 flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 md:mt-7 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:pb-0">
           {tiles.map((tile, idx) => (
             <button
               key={tile.id}
               type="button"
               onClick={onViewAll}
-              className="group flex flex-col items-center text-center"
+              className="group flex w-[74%] shrink-0 snap-start flex-col items-center text-center sm:w-[48%] md:w-auto"
             >
               <AnimatedImage
                 src={tile.image}
@@ -71,8 +71,8 @@ export function Option4ThreeColEditorial({
               <h3
                 className={`font-mo-serif mt-1.5 font-normal leading-[1.25] text-[#1C1C1C] ${
                   largeCaptions
-                    ? 'text-[22px] uppercase tracking-[0.04em] sm:text-[24px]'
-                    : 'max-w-[340px] text-[18px] sm:text-[19px]'
+                    ? 'text-[19px] uppercase tracking-[0.04em] sm:text-[24px]'
+                    : 'max-w-[340px] text-[16.5px] sm:text-[19px]'
                 }`}
               >
                 {tile.headline}

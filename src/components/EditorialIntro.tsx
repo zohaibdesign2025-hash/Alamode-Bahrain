@@ -11,23 +11,23 @@ const badgeIcons = {
 export default function EditorialIntro() {
   return (
     <section id="stores-intro" className="w-full bg-[#F2F1EC]">
-      <div className="mx-auto max-w-[1360px] px-5 py-14 sm:px-8 lg:py-16">
+      <div className="mx-auto max-w-[1360px] px-4 py-10 sm:px-8 sm:py-14 lg:py-16">
         <div className="mx-auto max-w-[780px] text-center">
-          <h1 className="font-display text-[28px] font-normal text-[#1D1D1B] sm:text-[32px]">
+          <h1 className="font-display text-[24px] font-normal text-[#1D1D1B] sm:text-[32px]">
             {STORES_INTRO.heading}
           </h1>
-          <p className="mt-4 text-[14px] leading-[1.7] text-[#53514C]">
+          <p className="mt-3 text-[13.5px] leading-[1.65] text-[#53514C] sm:mt-4 sm:text-[14px] sm:leading-[1.7]">
             {STORES_INTRO.body}
           </p>
           <a
             href="#our-brands"
-            className="mt-6 inline-flex h-[38px] items-center justify-center rounded-[4px] bg-[#000000] px-6 text-[11px] font-medium tracking-[0.09em] text-white transition-colors hover:bg-[#222222]"
+            className="mt-5 inline-flex h-[38px] items-center justify-center rounded-[4px] bg-[#000000] px-6 text-[11px] font-medium tracking-[0.09em] text-white transition-colors hover:bg-[#222222] sm:mt-6"
           >
             {STORES_INTRO.ctaLabel}
           </a>
         </div>
 
-        <div className="mx-auto mt-10 grid max-w-[820px] grid-cols-2 gap-6 border-t border-[#E0DDD3] pt-8 sm:grid-cols-4">
+        <div className="mx-auto mt-8 grid max-w-[820px] grid-cols-2 gap-5 border-t border-[#E0DDD3] pt-6 sm:mt-10 sm:grid-cols-4 sm:gap-6 sm:pt-8">
           {STORES_INTRO.badges.map((badge) => {
             const Icon = badgeIcons[badge.id as keyof typeof badgeIcons];
             return (

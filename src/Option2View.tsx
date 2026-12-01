@@ -77,6 +77,7 @@ export default function Option2View({
           ctaLabel="VIEW ALL PRODUCTS"
           products={NEW_ARRIVALS}
           onSelectProduct={setSelectedProduct}
+          onAddToBag={onAddToBag}
           onViewAll={() => setCatalogMode('all')}
         />
 
@@ -87,12 +88,14 @@ export default function Option2View({
           ctaLabel="VIEW ALL PRODUCTS"
           products={SPECIAL_OFFERS}
           onSelectProduct={setSelectedProduct}
+          onAddToBag={onAddToBag}
           onViewAll={() => setCatalogMode('all')}
         />
 
         {/* Watches, Accessories (incl. all 14 new jewelry/pen assets), Traditional Wear & Our Brands */}
         <Option2CategorySections
           onSelectProduct={setSelectedProduct}
+          onAddToBag={onAddToBag}
           onViewAll={() => setCatalogMode('all')}
         />
       </main>
@@ -116,6 +119,7 @@ export default function Option2View({
         wishlistIds={wishlistIds}
         onClose={() => setCatalogMode(null)}
         onSelectProduct={setSelectedProduct}
+        onAddToBag={onAddToBag}
       />
 
       <CartDrawer

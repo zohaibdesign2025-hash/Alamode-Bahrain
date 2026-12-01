@@ -15,7 +15,7 @@ export default function HeroSlider() {
   return (
     <section
       id="o1-top"
-      className="relative h-[460px] w-full overflow-hidden bg-[#060B11] sm:h-[520px] lg:h-[570px]"
+      className="relative aspect-[16/10] min-h-[250px] w-full overflow-hidden bg-[#000000] sm:aspect-auto sm:h-[480px] lg:h-[570px]"
     >
       {slide.mediaType === 'video' ? (
         <video
@@ -44,14 +44,14 @@ export default function HeroSlider() {
       <div className="absolute inset-0 z-10 flex items-center justify-center">
         <a
           href={slide.ctaHref}
-          className="inline-flex h-[44px] items-center justify-center rounded-[4px] bg-[#FFFFFF] px-9 text-[12px] font-medium tracking-[0.12em] text-[#000000] shadow-lg transition-colors hover:bg-[#F2F1EC]"
+          className="inline-flex h-[40px] items-center justify-center rounded-[4px] bg-[#FFFFFF] px-7 text-[11px] font-medium tracking-[0.12em] text-[#000000] shadow-lg transition-colors hover:bg-[#F2F1EC] sm:h-[44px] sm:px-9 sm:text-[12px]"
         >
           {slide.ctaLabel}
         </a>
       </div>
 
       {/* Bottom Slider Indicators & Arrows */}
-      <div className="absolute bottom-6 left-0 right-0 z-10 mx-auto flex max-w-[1360px] items-center justify-center gap-4 px-5">
+      <div className="absolute bottom-3.5 left-0 right-0 z-10 mx-auto flex max-w-[1360px] items-center justify-center gap-4 px-5 sm:bottom-6">
         <button
           type="button"
           onClick={prevSlide}

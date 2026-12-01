@@ -53,6 +53,7 @@ export default function Option1View({
           heading="NEW ARRIVALS"
           products={NEW_ARRIVALS}
           onSelectProduct={setSelectedProduct}
+          onAddToBag={onAddToBag}
           onViewAll={() => setCatalogOpen(true)}
         />
 
@@ -62,12 +63,14 @@ export default function Option1View({
           heading="SPECIAL OFFERS"
           products={SPECIAL_OFFERS}
           onSelectProduct={setSelectedProduct}
+          onAddToBag={onAddToBag}
           onViewAll={() => setCatalogOpen(true)}
         />
 
         {/* Watches, Accessories (incl. all 14 new jewelry/pen assets), Traditional Wear & Our Brands */}
         <CategoryShowcaseSections
           onSelectProduct={setSelectedProduct}
+          onAddToBag={onAddToBag}
           onViewAll={() => setCatalogOpen(true)}
         />
       </main>
@@ -87,6 +90,7 @@ export default function Option1View({
         open={catalogOpen}
         onClose={() => setCatalogOpen(false)}
         onSelectProduct={setSelectedProduct}
+        onAddToBag={onAddToBag}
       />
 
       <CartDrawer

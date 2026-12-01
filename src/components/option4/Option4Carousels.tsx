@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { ChevronLeft, ChevronRight, Heart } from 'lucide-react';
 import AnimatedImage from '../AnimatedImage';
+import { HoverAddToBagControl, ProductStatusBadge } from '../ProductCardControls';
 import { WATCHES_CATEGORY_CONTENT, type ProductItem } from '../../data/homepageData';
 
 interface Option4ProductCarouselProps {
@@ -12,6 +13,7 @@ interface Option4ProductCarouselProps {
   showCollectionTag?: string;
   onToggleWishlist: (id: string) => void;
   onSelectProduct: (product: ProductItem) => void;
+  onAddToBag: (product: ProductItem) => void;
   onViewAll: () => void;
 }
 
@@ -24,6 +26,7 @@ export function Option4ProductCarousel({
   showCollectionTag,
   onToggleWishlist,
   onSelectProduct,
+  onAddToBag,
   onViewAll,
 }: Option4ProductCarouselProps) {
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -39,11 +42,11 @@ export function Option4ProductCarousel({
   };
 
   return (
-    <section id={id} className="w-full bg-white py-10 sm:py-12">
+    <section id={id} className="w-full bg-white py-8 sm:py-12">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
         {/* Centered Moda Operandi Serif Section Heading + Underlined Sub-Link */}
         <div className="text-center">
-          <h2 className="font-mo-serif text-[22px] font-normal uppercase tracking-[0.06em] text-[#1C1C1C] sm:text-[26px]">
+          <h2 className="font-mo-serif text-[20px] font-normal uppercase tracking-[0.06em] text-[#1C1C1C] sm:text-[26px]">
             {heading}
           </h2>
           <button
@@ -55,8 +58,27 @@ export function Option4ProductCarousel({
           </button>
         </div>
 
-        {/* 6-Column Horizontal Carousel with Left & Right Circular Arrow Controls */}
-        <div className="relative mt-8">
+        {/* 6-Column Horizontal Carousel with Desktop Circular Arrows & Mobile Controls */}
+        <div className="relative mt-6 sm:mt-8">
+          <div className="mb-3 flex items-center justify-end gap-2 md:hidden">
+            <button
+              type="button"
+              onClick={() => scrollTrack('left')}
+              aria-label={`Previous ${heading}`}
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#DCDCDC] bg-white text-[#1C1C1C] transition-colors hover:border-[#000000]"
+            >
+              <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollTrack('right')}
+              aria-label={`Next ${heading}`}
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#DCDCDC] bg-white text-[#1C1C1C] transition-colors hover:border-[#000000]"
+            >
+              <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
+            </button>
+          </div>
+
           <button
             type="button"
             onClick={() => scrollTrack('left')}
@@ -68,16 +90,19 @@ export function Option4ProductCarousel({
 
           <div
             ref={trackRef}
-            className="no-scrollbar flex gap-4 overflow-x-auto scroll-smooth px-1"
+            className="no-scrollbar flex gap-3.5 overflow-x-auto scroll-smooth snap-x snap-mandatory px-1 pb-1 sm:gap-4"
           >
             {products.map((product, idx) => {
               const wishlisted = wishlistIds.includes(product.id);
+              const isOutOfStock = product.badge === 'OUT OF STOCK';
               return (
                 <div
                   key={product.id}
-                  className="group relative flex w-[46%] shrink-0 flex-col items-center text-center sm:w-[31%] lg:w-[calc(16.666%-13.5px)]"
+                  className="group relative flex w-[58%] shrink-0 snap-start flex-col items-center text-center sm:w-[31%] lg:w-[calc(16.666%-13.5px)]"
                 >
                   <div className="relative aspect-[305/392] w-full bg-[#FBFBFB]">
+                    <ProductStatusBadge badge={product.badge} />
+
                     <button
                       type="button"
                       onClick={() => onToggleWishlist(product.id)}
@@ -102,13 +127,19 @@ export function Option4ProductCarousel({
                         isCutout={product.isStudioCutout}
                         delay={Math.min(idx * 0.04, 0.24)}
                         containerClassName="h-full w-full bg-[#FBFBFB]"
-                        className={
+                        className={`${
                           product.isStudioCutout
                             ? 'object-contain p-3 mix-blend-multiply'
                             : 'object-cover'
-                        }
+                        } ${isOutOfStock ? 'opacity-65 grayscale-[25%]' : ''}`}
                       />
                     </button>
+
+                    <HoverAddToBagControl
+                      product={product}
+                      onAddToBag={onAddToBag}
+                      compact
+                    />
                   </div>
 
                   <button
@@ -118,7 +149,11 @@ export function Option4ProductCarousel({
                   >
                     <p
                       className={`text-[10px] font-medium uppercase tracking-[0.06em] ${
-                        product.badge ? 'font-semibold text-[#111111]' : 'text-[#666666]'
+                        product.badge === 'SALE'
+                          ? 'font-semibold text-[#000000]'
+                          : product.badge === 'OUT OF STOCK'
+                            ? 'font-semibold text-[#6E6C66]'
+                            : 'text-[#666666]'
                       }`}
                     >
                       {product.badge ? product.badge : 'New Arrival'}
@@ -229,10 +264,10 @@ export function Option4ArchedShowcaseCarousel({
   };
 
   return (
-    <section id="o4-watches-section" className="w-full bg-white py-10 sm:py-12">
+    <section id="o4-watches-section" className="w-full bg-white py-8 sm:py-12">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
         <div className="text-center">
-          <h2 className="font-mo-serif text-[22px] font-normal uppercase tracking-[0.06em] text-[#1C1C1C] sm:text-[26px]">
+          <h2 className="font-mo-serif text-[20px] font-normal uppercase tracking-[0.06em] text-[#1C1C1C] sm:text-[26px]">
             {WATCHES_CATEGORY_CONTENT.eyebrow} {WATCHES_CATEGORY_CONTENT.title}
           </h2>
           <button
@@ -245,7 +280,26 @@ export function Option4ArchedShowcaseCarousel({
         </div>
 
         {/* Alternating Arch & Rectangular Portrait Cards matching Moda Operandi's WHAT'S NEXT */}
-        <div className="relative mt-8">
+        <div className="relative mt-6 sm:mt-8">
+          <div className="mb-3 flex items-center justify-end gap-2 md:hidden">
+            <button
+              type="button"
+              onClick={() => scrollTrack('left')}
+              aria-label="Previous featured watches"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#DCDCDC] bg-white text-[#1C1C1C] transition-colors hover:border-[#000000]"
+            >
+              <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollTrack('right')}
+              aria-label="Next featured watches"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#DCDCDC] bg-white text-[#1C1C1C] transition-colors hover:border-[#000000]"
+            >
+              <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
+            </button>
+          </div>
+
           <button
             type="button"
             onClick={() => scrollTrack('left')}
@@ -257,14 +311,14 @@ export function Option4ArchedShowcaseCarousel({
 
           <div
             ref={trackRef}
-            className="no-scrollbar flex gap-4 overflow-x-auto scroll-smooth px-1"
+            className="no-scrollbar flex gap-3.5 overflow-x-auto scroll-smooth snap-x snap-mandatory px-1 pb-1 sm:gap-4"
           >
             {ARCHED_CARDS.map((card, idx) => (
               <button
                 key={card.id}
                 type="button"
                 onClick={onViewAll}
-                className="group flex w-[46%] shrink-0 flex-col items-center text-center sm:w-[31%] lg:w-[calc(16.666%-13.5px)]"
+                className="group flex w-[58%] shrink-0 snap-start flex-col items-center text-center sm:w-[31%] lg:w-[calc(16.666%-13.5px)]"
               >
                 <AnimatedImage
                   src={card.image}
